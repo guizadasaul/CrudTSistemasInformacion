@@ -1,0 +1,70 @@
+<div class="container mt-5">
+
+  <div class="card shadow">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">Gestión de Usuarios</h4>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Formulario -->
+      <form (ngSubmit)="addUser()" class="row g-3 mb-4">
+        <div class="col-md-5">
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Nombre"
+            [(ngModel)]="newUser.name"
+            name="name"
+            required>
+        </div>
+
+        <div class="col-md-5">
+          <input 
+            type="email" 
+            class="form-control" 
+            placeholder="Email"
+            [(ngModel)]="newUser.email"
+            name="email"
+            required>
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary">
+            Agregar
+          </button>
+        </div>
+      </form>
+
+      <!-- Tabla -->
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td class="text-center">
+              <button 
+                class="btn btn-danger btn-sm"
+                (click)="deleteUser(user.id)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>
+
+//prueba de commit
